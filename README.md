@@ -1,7 +1,7 @@
 # 👨🏻‍💻 Portafolio de Juan Felipe Valencia
 
 <div align="center">
-<a href="https://github.com/PhilivG/portfolio.philivg.dev">
+<a href="https://portfolio-philivg-dev.netlify.app/">
 <img src="./public/porfolio.webp">
 </a>
 <p></p>
