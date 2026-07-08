@@ -1,0 +1,190 @@
+---
+import ThemeToggle from "./ThemeToggle.astro";
+
+const navItems = [
+  {
+    title: "Experiencia",
+    label: "experiencia",
+    url: "/#experiencia",
+  },
+  {
+    title: "Estudios",
+    label: "estudios",
+    url: "/#estudios",
+  },
+  {
+    title: "Tecnologías",
+    label: "tecnologias",
+    url: "/#tecnologias",
+  },
+  {
+    title: "Proyectos",
+    label: "proyectos",
+    url: "/#proyectos",
+  },
+  {
+    title: "Sobre mí",
+    label: "sobre-mi",
+    url: "/#sobre-mi",
+  },
+  {
+    title: "Contacto",
+    label: "contacto",
+    url: "https://mail.google.com/mail/?view=cm&fs=1&to=philivg.dev@gmail.com",
+  },
+];
+---
+
+<header
+  class="fixed top-0 z-10 flex items-center justify-between w-full mx-auto mt-4 px-4 sm:justify-center sm:px-0"
+>
+
+  <button
+    id="menu-toggle"
+    class="header-nav flex items-center justify-center rounded-full p-2.5 text-gray-600 dark:text-gray-300 border border-transparent sm:hidden"
+    aria-label="Abrir menú"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+    >
+      <path d="M4 6h16M4 12h16M4 18h16"></path>
+    </svg>
+  </button>
+
+
+  <nav
+    id="main-nav"
+    class="header-nav hidden flex-col gap-1 px-4 py-3 text-sm font-medium rounded-2xl text-gray-600 dark:text-gray-300 border border-transparent absolute top-14 left-4 right-4 sm:static sm:flex sm:flex-row sm:gap-x-1 sm:py-1.5 sm:rounded-full sm:items-center"
+  >
+    {
+      navItems.map((link) => (
+        <a
+          class="nav-link relative text-xs sm:text-sm block px-1.5 sm:px-3 py-2 sm:py-1.5 rounded-full transition-colors duration-200 hover:text-yellow-500 dark:hover:text-yellow-400"
+          aria-label={link.label}
+          href={link.url}
+          target={link.url.startsWith("http") ? "_blank" : undefined}
+          rel={link.url.startsWith("http") ? "noopener noreferrer" : undefined}
+        >
+          {link.title}
+        </a>
+      ))
+    }
+    <div
+      class="pt-2 mt-2 border-t border-gray-300/30 dark:border-white/10 sm:ml-2 sm:pl-2 sm:pt-0 sm:mt-0 sm:border-t-0 sm:border-l"
+    >
+      <ThemeToggle />
+    </div>
+  </nav>
+</header>
+
+<!-- <header
+  class="fixed top-0 z-10 flex items-center justify-center w-full mx-auto mt-4"
+>
+  <nav
+    class="header-nav flex gap-x-1 px-4 py-1.5 text-sm font-medium rounded-full text-gray-600 dark:text-gray-300 justify-center items-center border border-transparent"
+  >
+    {
+      navItems.map((link) => (
+        <a
+          class="nav-link relative text-xs sm:text-sm block px-1.5 sm:px-3 py-2 sm:py-1.5 rounded-full transition-colors duration-200 hover:text-yellow-500 dark:hover:text-yellow-400"
+          aria-label={link.label}
+          href={link.url}
+          target={link.url.startsWith("http") ? "_blank" : undefined}
+          rel={link.url.startsWith("http") ? "noopener noreferrer" : undefined}
+        >
+          {link.title}
+        </a>
+      ))
+    }
+    <div class="ml-2 pl-2 border-l border-gray-300/30 dark:border-white/10">
+      <ThemeToggle />
+    </div>
+  </nav>
+</header> -->
+
+<script>
+  document.getElementById("menu-toggle")?.addEventListener("click", () => {
+    document.getElementById("main-nav")?.classList.toggle("hidden");
+    document.getElementById("main-nav")?.classList.toggle("flex");
+  });
+
+  document.addEventListener("astro:page-load", () => {
+    const sections = document.querySelectorAll("section");
+    const navItems = document.querySelectorAll("header nav a");
+
+    const callback = (entries: any[]) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          navItems.forEach((item) => {
+            if (item.getAttribute("aria-label") == entry.target.id) {
+              item.classList.add(
+                "text-yellow-500",
+                "dark:text-yellow-400",
+                "bg-yellow-400/10",
+              );
+              item.classList.remove("text-gray-600", "dark:text-gray-300");
+            } else {
+              item.classList.remove(
+                "text-yellow-500",
+                "dark:text-yellow-400",
+                "bg-yellow-400/10",
+              );
+              item.classList.add("text-gray-600", "dark:text-gray-300");
+            }
+          });
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(callback, {
+      root: null,
+      rootMargin: "0px",
+      threshold: 0.3,
+    });
+
+    sections.forEach((section) => {
+      observer.observe(section);
+    });
+
+    document.onvisibilitychange = () => {
+      if (document.visibilityState === "hidden") {
+        observer.disconnect();
+      } else {
+        sections.forEach((section) => {
+          observer.observe(section);
+        });
+      }
+    };
+  });
+</script>
+
+<style>
+  .header-nav {
+    animation: nav-appear 1s linear both;
+    animation-timeline: scroll();
+    animation-range: 0 100px;
+  }
+
+  .header-nav {
+    @apply dark:bg-gray-900/80 bg-white/60;
+  }
+
+  .nav-link.text-yellow-500 {
+    @apply font-semibold;
+  }
+
+  @keyframes nav-appear {
+    0% {
+      @apply dark:bg-gray-900/0 bg-white/0 border-transparent shadow-none;
+    }
+    to {
+      @apply shadow-lg ring-1 backdrop-blur-md ring-white/10 dark:ring-white/5 border-gray-200/20 dark:border-white/5;
+    }
+  }
+</style>

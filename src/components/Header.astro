@@ -1,5 +1,5 @@
 ---
-import ThemeToggle from "./ThemeToggle.astro"
+import ThemeToggle from "./ThemeToggle.astro";
 
 const navItems = [
   {
@@ -32,10 +32,58 @@ const navItems = [
     label: "contacto",
     url: "https://mail.google.com/mail/?view=cm&fs=1&to=philivg.dev@gmail.com",
   },
-]
+];
 ---
 
 <header
+  class="fixed top-0 z-10 flex items-center justify-between w-full mx-auto mt-4 px-4 sm:justify-center sm:px-0"
+>
+
+  <button
+    id="menu-toggle"
+    class="header-nav flex items-center justify-center rounded-full p-2.5 text-gray-600 dark:text-gray-300 border border-transparent sm:hidden"
+    aria-label="Abrir menú"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+    >
+      <path d="M4 6h16M4 12h16M4 18h16"></path>
+    </svg>
+  </button>
+
+
+  <nav
+    id="main-nav"
+    class="header-nav hidden flex-col gap-1 px-4 py-3 text-sm font-medium rounded-2xl text-gray-600 dark:text-gray-300 border border-transparent absolute top-16 left-1/2 -translate-x-1/2 w-[90vw] max-w-sm shadow-xl ring-1 ring-black/5 backdrop-blur-xl sm:static sm:flex sm:w-auto sm:max-w-none sm:translate-x-0 sm:flex-row sm:gap-x-1 sm:py-1.5 sm:rounded-full sm:items-center"
+  >
+    {
+      navItems.map((link) => (
+        <a
+          class="nav-link relative text-xs sm:text-sm block px-1.5 sm:px-3 py-2 sm:py-1.5 rounded-full transition-colors duration-200 hover:text-yellow-500 dark:hover:text-yellow-400"
+          aria-label={link.label}
+          href={link.url}
+          target={link.url.startsWith("http") ? "_blank" : undefined}
+          rel={link.url.startsWith("http") ? "noopener noreferrer" : undefined}
+        >
+          {link.title}
+        </a>
+      ))
+    }
+    <div
+      class="flex justify-center pt-2 sm:ml-2 sm:pl-2 sm:pt-0 sm:border-l sm:border-gray-300/30 dark:sm:border-white/10"
+    >
+      <ThemeToggle />
+    </div>
+  </nav>
+</header>
+
+<!-- <header
   class="fixed top-0 z-10 flex items-center justify-center w-full mx-auto mt-4"
 >
   <nav
@@ -58,49 +106,98 @@ const navItems = [
       <ThemeToggle />
     </div>
   </nav>
-</header>
+</header> -->
 
 <script>
+  const menu = document.getElementById("main-nav");
+const menuButton = document.getElementById("menu-toggle");
+
+menuButton?.addEventListener("click", (e) => {
+  e.stopPropagation();
+
+  menu?.classList.toggle("hidden");
+  menu?.classList.toggle("flex");
+});
+
+document.querySelectorAll("#main-nav a").forEach((link) => {
+  link.addEventListener("click", () => {
+    if (window.innerWidth < 640) {
+      menu?.classList.add("hidden");
+      menu?.classList.remove("flex");
+    }
+  });
+});
+
+menu?.addEventListener("click", (e) => {
+  e.stopPropagation();
+});
+
+document.addEventListener("click", () => {
+  if (window.innerWidth < 640 && menu?.classList.contains("flex")) {
+    menu.classList.remove("flex");
+    menu.classList.add("hidden");
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (
+    e.key === "Escape" &&
+    window.innerWidth < 640 &&
+    menu?.classList.contains("flex")
+  ) {
+    menu.classList.remove("flex");
+    menu.classList.add("hidden");
+  }
+});
+
   document.addEventListener("astro:page-load", () => {
-    const sections = document.querySelectorAll("section")
-    const navItems = document.querySelectorAll("header nav a")
+    const sections = document.querySelectorAll("section");
+    const navItems = document.querySelectorAll("header nav a");
 
     const callback = (entries: any[]) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           navItems.forEach((item) => {
             if (item.getAttribute("aria-label") == entry.target.id) {
-              item.classList.add("text-yellow-500", "dark:text-yellow-400", "bg-yellow-400/10")
-              item.classList.remove("text-gray-600", "dark:text-gray-300")
+              item.classList.add(
+                "text-yellow-500",
+                "dark:text-yellow-400",
+                "bg-yellow-400/10",
+              );
+              item.classList.remove("text-gray-600", "dark:text-gray-300");
             } else {
-              item.classList.remove("text-yellow-500", "dark:text-yellow-400", "bg-yellow-400/10")
-              item.classList.add("text-gray-600", "dark:text-gray-300")
+              item.classList.remove(
+                "text-yellow-500",
+                "dark:text-yellow-400",
+                "bg-yellow-400/10",
+              );
+              item.classList.add("text-gray-600", "dark:text-gray-300");
             }
-          })
+          });
         }
-      })
-    }
+      });
+    };
 
     const observer = new IntersectionObserver(callback, {
       root: null,
       rootMargin: "0px",
       threshold: 0.3,
-    })
+    });
 
     sections.forEach((section) => {
-      observer.observe(section)
-    })
+      observer.observe(section);
+    });
 
     document.onvisibilitychange = () => {
       if (document.visibilityState === "hidden") {
-        observer.disconnect()
+        observer.disconnect();
       } else {
         sections.forEach((section) => {
-          observer.observe(section)
-        })
+          observer.observe(section);
+        });
       }
-    }
-  })
+    };
+  });
 </script>
 
 <style>

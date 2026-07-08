@@ -14,11 +14,11 @@ interface Props {
 const {
   description,
   title,
-  image = "/porfolio.webp",
+  image = "/portfolio.webp",
   canonical = Astro.url.href,
 } = Astro.props;
 
-const siteUrl = "https://porfolio.dev";
+const siteUrl = "https://portfolio-philivg-dev.netlify.app";
 const ogImage = new URL(image, siteUrl).toString();
 
 const jsonLd = {
@@ -27,7 +27,7 @@ const jsonLd = {
   name: "Juan Felipe Valencia",
   url: siteUrl,
   sameAs: [
-    "https://linkedin.com/in/TU-USUARIO",
+    "https://www.linkedin.com/in/felipevalencia2002/",
     "https://github.com/PhilivG",
   ],
   jobTitle: "Ingeniero Mecatrónico y Desarrollador Full Stack",
@@ -40,7 +40,7 @@ const jsonLd = {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="author" content="Miguel Ángel Durán" />
+    <meta name="author" content="Juan Felipe Valencia" />
     <meta name="generator" content={Astro.generator} />
 
     <!-- Canonical -->
@@ -55,15 +55,7 @@ const jsonLd = {
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="es_ES" />
-    <meta property="og:site_name" content="midudev · Porfolio" />
-
-    <!-- Twitter / X -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@midudev" />
-    <meta name="twitter:creator" content="@midudev" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
+    <meta property="og:site_name" content="Juan Felipe Valencia · Portfolio" />
 
     <!-- JSON-LD structured data -->
     <script
