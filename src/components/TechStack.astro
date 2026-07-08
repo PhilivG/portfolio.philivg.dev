@@ -1,0 +1,68 @@
+---
+import TechBadge from "./TechBadge.astro"
+
+const CATEGORIES = [
+  {
+    title: "Frontend",
+    color: "text-fuchsia-500 dark:text-fuchsia-400",
+    items: [
+      { name: "HTML", slug: "html5", bg: "bg-transparent" },
+      { name: "CSS", slug: "css", bg: "bg-transparent"  },
+      { name: "JavaScript", slug: "javascript", bg: "bg-transparent"  },
+      { name: "TypeScript", slug: "typescript", bg: "bg-transparent"  },
+      { name: "Angular", slug: "angular", bg: "bg-transparent" , color: "ff0000" },
+      { name: "Tailwind CSS", slug: "tailwindcss", bg: "bg-transparent"  },
+    ],
+  },
+  {
+    title: "Backend",
+    color: "text-gray-600 dark:text-gray-300",
+    items: [
+      { name: "Node.js", slug: "nodedotjs", bg: "bg-transparent"  },
+      { name: "Express", slug: "express", bg: "bg-transparent" , color: "ffffff" },
+      { name: "MongoDB", slug: "mongodb", bg: "bg-transparent"  },
+    ],
+  },
+  {
+    title: "Aprendiendo",
+    color: "text-amber-600 dark:text-amber-300",
+    items: [
+      { name: "Python", slug: "python", bg: "bg-transparent"  },
+      { name: "RxJS", slug: "reactivex", bg: "bg-transparent"  },
+    ],
+  },
+  {
+    title: "Herramientas",
+    color: "text-violet-600 dark:text-violet-300",
+    items: [
+      { name: "Git", slug: "git", bg: "bg-transparent"  },
+      { name: "GitHub", slug: "github", bg: "bg-transparent", color:"ffffff" },
+      { name: "VS Code", localIcon: "./vscode.svg", bg: "bg-transparent"  },
+    ],
+  },
+]
+---
+
+<div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+  {
+    CATEGORIES.map((cat) => (
+      <div class="tech-card rounded-2xl border border-black/10 bg-white/60 p-6 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.03]">
+        <h3 class:list={["mb-5 text-lg font-bold", cat.color]}>{cat.title}</h3>
+        <div class="grid grid-cols-3 gap-4 sm:gap-5">
+          {cat.items.map((item) => (
+            <TechBadge {...item} />
+          ))}
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .tech-card {
+    transition: border-color 0.3s ease;
+  }
+  .tech-card:hover {
+    border-color: rgba(217, 70, 239, 0.25);
+  }
+</style>

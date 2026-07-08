@@ -1,0 +1,69 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+import AboutMe from "@/components/AboutMe.astro";
+import Briefcase from "@/components/icons/Briefcase.astro";
+import CodeDots from "@/components/icons/CodeDots.astro";
+import Code from "@/components/icons/Code.astro";
+import Experience from "@/components/Experience.astro";
+import Education from "@/components/Education.astro";
+import GraduationCap from "@/components/icons/GraduationCap.astro";
+import UserHeart from "@/components/icons/UserHeart.astro";
+import Projects from "@/components/Projects.astro";
+import TechStack from "@/components/TechStack.astro";
+import SectionContainer from "@/components/SectionContainer.astro";
+import Hero from "@/components/Hero.astro";
+import TitleSection from "@/components/TitleSection.astro";
+---
+
+<Layout
+  title="Juan Felipe Valencia - Desarrollador Full Stack"
+  description="Ingeniero Mecatrónico en transición a desarrollo Full Stack. Angular, TypeScript, Node.js, Express y MongoDB."
+>
+  <main class="px-4">
+    <SectionContainer class="py-16 md:py-36">
+      <Hero />
+    </SectionContainer>
+    <div class="space-y-24">
+      <SectionContainer id="experiencia">
+        <TitleSection>
+          <Briefcase class="size-8" />
+          Experiencia laboral
+        </TitleSection>
+        <Experience />
+      </SectionContainer>
+
+      <SectionContainer id="estudios">
+        <TitleSection>
+          <GraduationCap class="size-8" />
+          Estudios
+        </TitleSection>
+        <Education />
+      </SectionContainer>
+
+      <SectionContainer id="proyectos">
+        <TitleSection>
+          <CodeDots class="size-7" />
+          Proyectos
+        </TitleSection>
+        <Projects />
+      </SectionContainer>
+
+      <SectionContainer id="tecnologias">
+        <TitleSection>
+          <Code class="size-7" />
+          Tecnologías
+        </TitleSection>
+        <TechStack />
+      </SectionContainer>
+
+      <SectionContainer id="sobre-mi">
+        <TitleSection>
+          <UserHeart class="size-8" />
+          Sobre mí
+        </TitleSection>
+        <AboutMe />
+      </SectionContainer>
+    </div>
+  </main>
+</Layout>

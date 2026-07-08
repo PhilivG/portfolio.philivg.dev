@@ -1,0 +1,14 @@
+---
+import TimelineItem from "./TimelineItem.astro"
+import education from "@/data/education.json"
+---
+
+<div class="mt-10 flex flex-col gap-4" aria-label="Estudios">
+  {
+    education.map((edu, i) => (
+      <div class="anim-fade-in" style={`animation-delay: ${i * 120}ms`}>
+        <TimelineItem {...edu} accent="study" />
+      </div>
+    ))
+  }
+</div>

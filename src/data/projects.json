@@ -1,0 +1,28 @@
+[
+  {
+    "title": "Aural Atelier - Landing page de moda",
+    "description": "Landing conceptual de una colección de moda editorial. Dirección visual cálida y aspiracional, con tipografía serif protagonista y microinteracciones. Creada desde cero con HTML, CSS y JavaScript.",
+    "link": "https://philivg.github.io/aural-atelier-landing-page/",
+    "github": "https://github.com/PhilivG/aural-atelier-landing-page",
+    "image": "/projects/aural-atelier.webp",
+    "tags": ["VANILLA"],
+    "difficulty": "facil"
+  },
+  {
+    "title": "Inkora - Red social de arte digital",
+    "description": "Red social donde artistas comparten su trabajo, exploran ilustraciones de otros creadores y se conectan con la comunidad. Proyecto final del Módulo 1 del BIT Full Stack Bootcamp. Creada desde cero con HTML, CSS y JavaScript.",
+    "note": "Para entrar usa el usuario Kuvshinov con la contraseña 1234, o el usuario samdoesarts con la contraseña 12345",
+    "link": "https://philivg.github.io/Inkora/",
+    "image": "/projects/inkora.webp",
+    "tags": ["VANILLA"],
+    "difficulty": "medio"
+  },
+  {
+    "title": "Bruma Roja - Landing page de café de especialidad",
+    "description": "Landing premium y artesanal inspirada en una tostadora boutique. Transmite origen, ritual, sabor y calidad percibida con una dirección visual cálida y sensorial. Creada desde cero con HTML, CSS y JavaScript.",
+    "link": "https://philivg.github.io/bruma-roja-landing-page/",
+    "image": "/projects/bruma-roja.webp",
+    "tags": ["VANILLA"],
+    "difficulty": "facil"
+  }
+]

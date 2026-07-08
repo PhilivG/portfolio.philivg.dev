@@ -1,0 +1,15 @@
+[
+  {
+    "date": "Marzo 2026 - Septiembre 2026",
+    "title": "Desarrollador Full Stack",
+    "company": "Bootcamp BIT",
+    "description": "Formación intensiva en HTML, CSS, JavaScript, TypeScript, Angular, Node.js, Express y MongoDB. Construí proyectos como Luminae (red social de arte digital) y una API REST con autenticación JWT, aplicando arquitectura MVC y buenas prácticas de desarrollo.",
+    "current": true
+  },
+  {
+    "date": "Egresado",
+    "title": "Ingeniero Mecatrónico",
+    "company": "Instituto Tecnológico Metropolitano (ITM)",
+    "description": "Formación en sistemas mecánicos, electrónicos y de control, con bases en programación aplicada a la automatización. Esta mezcla de disciplinas es la que hoy aplico al desarrollo de software."
+  }
+]

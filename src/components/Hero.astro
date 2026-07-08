@@ -1,0 +1,85 @@
+---
+const personalImageAlt = "Juan Felipe Valencia"
+import Badge from "@/components/Badge.astro"
+import GitHubIcon from "@/components/icons/GitHub.astro"
+import LinkedInIcon from "@/components/icons/LinkedIn.astro"
+import MailIcon from "@/components/icons/Mail.astro"
+import SparklesIcon from "@/components/icons/Sparkles.astro"
+import SocialPill from "@/components/SocialPill.astro"
+---
+
+<div class="grid items-center gap-10 md:grid-cols-2 md:gap-16">
+  <!-- Foto con marco suave y resplandor en tonos rosa/violeta -->
+  <div class="anim-fade-in order-1 flex justify-center md:order-2">
+    <div class="relative h-72 w-64 sm:h-80 sm:w-72">
+      <div class="photo-glow" aria-hidden="true"></div>
+      <div class="photo-frame relative z-10 h-full w-full overflow-hidden rounded-[2rem]">
+        <img class="h-full w-full object-cover" src="/philip.webp" alt={personalImageAlt} />
+      </div>
+    </div>
+  </div>
+
+  <div class="order-2 max-w-xl md:order-1">
+    <div class="anim-fade-in flex gap-4 mb-6 items-center">
+      <a
+        href="https://linkedin.com/in/TU-USUARIO"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex items-center transition md:hover:scale-105"
+      >
+        <Badge><SparklesIcon class="size-3" /> Disponible para trabajar</Badge>
+      </a>
+    </div>
+
+    <h1 class="anim-fade-in anim-delay-1 text-4xl font-bold tracking-tight text-gray-800 sm:text-5xl dark:text-white">
+      Hola!! soy <span class="gradient-name">Juan Felipe Valencia</span>
+    </h1>
+
+    <p class="anim-fade-in anim-delay-2 mt-6 text-xl text-gray-800 dark:[&>strong]:text-fuchsia-300 [&>strong]:text-fuchsia-600 [&>strong]:font-semibold dark:text-gray-300">
+      <strong>Ingeniero Mecatrónico → Desarrollador Full Stack</strong>
+      (Angular · Node.js · MongoDB). Construí un sistema de visión por computador
+      que redujo tiempos de procesamiento en un 95%.
+    </p>
+
+    <nav class="anim-fade-in anim-delay-3 flex flex-wrap gap-4 mt-8" aria-label="Redes sociales y contacto">
+      <SocialPill href="https://mail.google.com/mail/?view=cm&fs=1&to=philivg.dev@gmail.com">
+        <MailIcon class="size-4" />
+        Contáctame
+      </SocialPill>
+      <SocialPill href="https://www.linkedin.com/in/felipevalencia2002/">
+        <LinkedInIcon class="size-4" />
+        LinkedIn
+      </SocialPill>
+      <SocialPill href="https://github.com/PhilivG">
+        <GitHubIcon class="size-4" />
+        GitHub
+      </SocialPill>
+    </nav>
+  </div>
+</div>
+
+<style>
+  /* Resplandor suave detrás de la foto, en tonos rosa/violeta */
+  .photo-glow {
+    position: absolute;
+    inset: -10px;
+    border-radius: 2.25rem;
+    background: linear-gradient(135deg, rgba(244, 114, 182, 0.35), rgba(168, 85, 247, 0.3));
+    filter: blur(28px);
+    opacity: 0.55;
+  }
+  :global(.dark) .photo-glow {
+    opacity: 0.4;
+  }
+
+  /* Marco limpio de la foto, con borde sutil */
+  .photo-frame {
+    box-shadow: 0 20px 45px -18px rgba(0, 0, 0, 0.35);
+    outline: 1px solid rgba(255, 255, 255, 0.5);
+    outline-offset: -1px;
+  }
+  :global(.dark) .photo-frame {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 20px 45px -18px rgba(0, 0, 0, 0.6);
+    outline: none;
+  }
+</style>
